@@ -1,8 +1,11 @@
-# Table of Contents
-1. [Introduction](#introduction)
-   - [Origin](#origin)
+# かえる
+This documentation explains how to use [kaeru](https://github.com/R0rt1z2/kaeru).
 
-# Start here
-The next page will introduce you to this project.
+## Table of contents
+1. [Introduction](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction)
+   - [The origin of kaeru](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction#origin)
 
-Continue: Introduction.
+## Start here
+The next page introduces the project and provides a brief overview of its history.
+
+**Continue: [Introduction](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction)**
