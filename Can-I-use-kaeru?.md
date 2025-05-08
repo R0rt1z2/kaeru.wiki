@@ -2,6 +2,9 @@
 This section of the wiki explains how to determine whether your device is eligible to run kaeru.
 
 ### Background
+> [!NOTE]
+> **DO NOT** skip this section. This is **IMPORTANT INFORMATION** and not reading it could potentially lead to **UNEXPECTED BRICKS**!
+
 As stated in the project's initial README, **this payload only supports unfused ARMv7 MediaTek devices**. Before proceeding to the next page, which explains how to set up a development environment for kaeru, it's important to first confirm whether your device can boot unsigned bootloaders. This will help prevent the risk of bricking your device and save you time.
 
 To understand how this works, we need to know how, why, and when LK is verified, and by whom. This is where knowledge of the MediaTek bootchain becomes useful.
