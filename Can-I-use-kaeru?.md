@@ -1,7 +1,5 @@
-## How to check if I can kaeru
+## Can I use kaeru on my device?
 This section of the wiki explains how to determine whether your device is eligible to run kaeru.
-
-> 
 
 ### Background
 As stated in the project's initial README, **this payload only supports unfused ARMv7 MediaTek devices**. Before proceeding to the next page, which explains how to set up a development environment for kaeru, it's important to first confirm whether your device can boot unsigned bootloaders. This will help prevent the risk of bricking your device and save you time.
@@ -20,6 +18,6 @@ As far as I can tell, the security policy supports three different modes (or at 
 
 These security policies are usually determined by the ODM (Original Design Manufacturer) of the device, rather than the brand itself. For example, many Nokia phones use Type 1, while others use Type 3. The key difference lies in the company that actually manufactured the phone, such as Huaqin, Longcheer, Tinno, and others.
 
-### Verifying if my device is elegible
+### Verifying if I can use kaeru
 > [!CAUTION]
 > If your device uses the third security policy type, **IT WILL MOST LIKELY BRICK WITH THIS METHOD**, so make sure you have a reliable way to recover it. As always, I am not responsible for any damage caused to your device(s). Proceed at your own risk.
