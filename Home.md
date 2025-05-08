@@ -5,8 +5,8 @@ This wiki explains how to use [kaeru](https://github.com/R0rt1z2/kaeru), covers 
 1. [Introduction](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction)
    - [The origin of kaeru](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction#origin)
    - [Who is kaeru for?](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction#who-is-kaeru-for)
-2. [Can I use kaeru on my device?](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru%3F)
-   - [Background](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru%3F#background)
+2. [Can I use kaeru on my device?](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru-on-my-device%3F)
+   - [Background](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru-on-my-device%3F#background)
    - [Verifying if I can use kaeru](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru-on-my-device%3F#verifying-if-i-can-use-kaeru)
 
 ## Start here
