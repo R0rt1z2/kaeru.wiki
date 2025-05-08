@@ -4,6 +4,7 @@ This wiki explains how to use [kaeru](https://github.com/R0rt1z2/kaeru), covers 
 ## Table of contents
 1. [Introduction](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction)
    - [The origin of kaeru](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction#origin)
+   - [Who is kaeru for?](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction#who-is-kaeru-for)
 
 ## Start here
 The next page introduces the project and provides a brief overview of its history.
