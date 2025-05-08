@@ -1,5 +1,5 @@
 # かえる
-This documentation explains how to use [kaeru](https://github.com/R0rt1z2/kaeru).
+This wiki explains how to use [kaeru](https://github.com/R0rt1z2/kaeru), covers its most important features, and provides detailed guides to help you get started.
 
 ## Table of contents
 1. [Introduction](https://github.com/R0rt1z2/kaeru-private/wiki/Introduction)
