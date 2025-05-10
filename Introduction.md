@@ -35,4 +35,4 @@ So while kaeru definitely targets more advanced users, I’d argue it’s still 
 ### Continue here
 The next page explains which devices are eligible for kaeru and how to check their eligibility.
 
-Continue: [Can I use kaeru on my device?](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru-on-my-device%3F)
+**Continue:** [**Can I use kaeru on my device?**](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru-on-my-device%3F)
