@@ -253,3 +253,5 @@ The following list contains the values you should verify:
 Basically, for each address, you need to navigate to it and verify that it points to valid function. If it doesn’t, there’s no universal solution, you’ll need to manually compare it with Nokia’s LK.
 
 Use string references within the functions to guide you, and apply everything you've learned here to identify the correct values. You can also open a new issue, and I’ll be happy to help you :)
+
+If you’ve done everything correctly, you should now be able to build kaeru using the `build.sh` script with the command `./build.sh ironman lk.bin` (where `ironman` is your device’s codename).
