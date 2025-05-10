@@ -254,4 +254,20 @@ Basically, for each address, you need to navigate to it and verify that it point
 
 Use string references within the functions to guide you, and apply everything you've learned here to identify the correct values. You can also open a new issue, and I’ll be happy to help you :)
 
+### Building and testing kaeru
 If you’ve done everything correctly, you should now be able to build kaeru using the `build.sh` script with the command `./build.sh ironman lk.bin` (where `ironman` is your device’s codename).
+
+This will generate a file named `ironman-kaeru.bin` (where `ironman` is your device’s codename) inside the `out` directory. This file contains your LK, patched to jump into its newly embedded payload.
+
+In order to test whether it works or not, you should flash this image into your LK partition with either fastboot, mtkclient or SP Flash Tools (or any other flashing method you're aware of).
+
+To verify if kaeru is up and running, boot into fastboot mode and execute the `fastboot oem kaeru-version`. If it worked, the bootloader should report the kaeru version and the screen should show the disclaimer.
+```
+r0rt1z2@r0rt1z2 $ fastboot oem kaeru-version                  
+(bootloader) kaeru v1.0.0
+OKAY [  0.076s]
+Finished. Total time: 0.076s
+r0rt1z2@r0rt1z2 $
+```
+
+![kaeru](https://github.com/user-attachments/assets/9dce0a2c-f35d-483d-92c4-57540241aeed)
