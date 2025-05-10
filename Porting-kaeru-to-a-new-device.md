@@ -97,6 +97,9 @@ CONFIG_PLATFORM_INIT_CALLER="Not found, requires manual search"
 r0rt1z2@r0rt1z2 $
 ```
 
+> [!WARNING]
+> **Save this output somewhere**, as you'll most likely need it when analyzing the LK image with Ghidra.
+
 If we tried to build it as-is now, we'd encounter the build system asking us for many values. This is because the script can't automatically detect all of them, so we'll need to load the LK image into Ghidra. As you can see, the output already gives us some hints about what we need to check.
 
 ### Loading the image into Ghidra
@@ -105,7 +108,7 @@ If we tried to build it as-is now, we'd encounter the build system asking us for
 
 This step requires you to have Ghidra installed on your system. You also need to have the JDK installed; otherwise, Ghidra won't open.
 
-You can download Ghidra from the official NSA webpage: https://ghidra-sre.org/. You can also search online for instructions on how to install the JDK on your system, I won't be detailing that in this wiki.
+You can download Ghidra from the official NSA webpage: [`https://ghidra-sre.org/`](https://ghidra-sre.org/). You can also search online for instructions on how to install the JDK on your system, I won't be detailing that in this wiki.
 
 Once you've downloaded and install Ghidra, open it and, if you haven't already, create a new project. You can name it whatever you want, it doesn't really matter.
 
@@ -146,3 +149,40 @@ A new dialog will appear, asking if you'd like to analyze the image now. Click *
 You’ll see a new window with Analysis Options. On this screen, make sure to disable the `Non-Returning Functions - Discovered` option and leave all other settings at their defaults. Then click **Apply**, and finally, **Analyze**.
 
 ![9](https://github.com/user-attachments/assets/76f75224-6a4a-4366-9548-61ae6bf9c1c2)
+
+Now you’ll need to wait for Ghidra to finish the auto-analysis. Depending on your specs, this might take a while. You’ll see a progress bar at the bottom.
+
+![image](https://github.com/user-attachments/assets/56c7c1af-2db5-4874-b821-47e3774bf9c2)
+
+Once the auto-analysis is complete, at the very top of the disassembly view, at offset `0x4` (your base address + `0x4`, in my case `0x48000004`), you’ll notice that Ghidra has created a data variable named something like `DATA_XX00004` (the name may vary depending on your base address). Right-click on it, go to `Data`, and then select `Default Settings`.
+
+![10](https://github.com/user-attachments/assets/cc62a6ec-020d-48c2-87ed-e4c5dd223921)
+
+Then, go to the top menu bar, click on `Search`, and select the `For Strings...` option. A new window will appear.
+
+![12](https://github.com/user-attachments/assets/6057999c-9253-442a-aa39-846028486701)
+
+Once the new window appears, make sure that `Memory Block Types` is set to `All Blocks`, and then click the **Search** button.
+![13](https://github.com/user-attachments/assets/c4d3e762-29f5-4bf8-9915-0c5211a3ac46)
+
+This will load a large list showing all the strings Ghidra found in the image. At this stage, it doesn't matter which string you choose, **but I recommend searching for** `starting app`, as it’s commonly present in most LK images. Once you’ve found the string, click on it.
+
+![14](https://github.com/user-attachments/assets/cecbf5a4-d2ef-4d0e-95a6-00236f307799)
+
+After clicking on the string, Ghidra will take you to its location. Once there, right-click on it, go to `Data`, and then select `Default Settings....`
+
+![15](https://github.com/user-attachments/assets/85b7d85d-4d69-4ec3-bcde-16381b23b70b)
+
+A new window (similar to one you've seen before) will appear. As before, click on `Mutability` and change it to `Constant`. Then click **Apply**, and finally, **OK**.
+![16](https://github.com/user-attachments/assets/14c83ab2-6fc6-4e6b-8a00-2f16427ce394)
+
+Finally, on the top menu bar, click on `Edit`, then select `Tool Options`, and wait for the `Options` window to appear.
+
+![17](https://github.com/user-attachments/assets/61fe5271-fd07-4e4c-a337-65a0d697cbdd)
+
+Once there, in the `Filter` section, type `unreachable` and click on the `Analysis` entry. Then, disable the `Eliminate unreachable code option`, click **Apply**, and finally **OK**.
+
+![18](https://github.com/user-attachments/assets/9544345c-1384-4a5f-be55-244653405b3e)
+
+**Congratulations, you’ve successfully loaded your LK image into Ghidra!**
+
