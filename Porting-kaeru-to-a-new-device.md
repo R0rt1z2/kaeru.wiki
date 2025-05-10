@@ -5,7 +5,7 @@ This section of the wiki covers the process of adding support for a new device t
 Kaeru uses a build system similar to the Linux kernel one. To build kaeru, you'll need to set up a set of prerequisites.
 
 > [!WARNING]
-> To build kaeru, you must use a Linux-based system. While it may also work using WSL on Windows machines, this has not been officially tested so proceed at your own risk.
+> To build kaeru, you must use a Linux-based system. If you're using Windows, consider installing Ubuntu or Debian on WSL2.
 
 #### Debian / Ubuntu
 ```bash
