@@ -97,12 +97,14 @@ CONFIG_PLATFORM_INIT_CALLER="Not found, requires manual search"
 r0rt1z2@r0rt1z2 $
 ```
 
+This will generate a config file at `configs/ironman_defconfig` (with `ironman` replaced by whatever codename you used). In the following steps, you'll need to keep editing and adjusting that file as needed.
+
 > [!WARNING]
 > **Save this output somewhere**, as you'll most likely need it when analyzing the LK image with Ghidra.
 
 If we tried to build it as-is now, we'd encounter the build system asking us for many values. This is because the script can't automatically detect all of them, so we'll need to load the LK image into Ghidra. As you can see, the output already gives us some hints about what we need to check.
 
-### Loading the image into Ghidra
+#### Loading the image into Ghidra
 > [!NOTE]
 > Theoretically, you could use any decompiler you prefer, but I chose to use Ghidra because it's free, open source, and has a somewhat intuitive GUI.
 
@@ -192,3 +194,62 @@ Once there, in the `Filter` section, type `unreachable` and click on the `Analys
 
 **Congratulations, you’ve successfully loaded your LK image into Ghidra!**
 
+### Finding bootmode
+This address will always be missing and needs to be adjusted manually. Thankfully, the script helps by telling us exactly where to look. In my case, it's `0x48021154`. We can quickly navigate there using the `Navigation` > `Go To` option.
+
+![19](https://github.com/user-attachments/assets/26381d0a-09aa-4f38-a374-97bf3f91dcfb)
+
+Once we click that option, a new pop-up appears, asking for an address. Simply paste the address provided by the script and press the OK button.
+
+![20](https://github.com/user-attachments/assets/3bcfba91-3be4-44ec-9efc-651a8ba124f8)
+
+If we decompiled the LK image correctly, we should see an undefined function at that address. For those curious, this is the function that's executed when you run `fastboot continue`. It appears as undefined because its only reference is an indirect one, it's registered via `fastboot_register()`, not directly called.
+
+The first thing this function does is set the boot mode to `BOOTMODE_NORMAL` (0), which makes it easy to determine the address of the boot mode variable. In my case, `CONFIG_BOOTMODE_ADDRESS` will be `0x480d75e4`.
+
+![21](https://github.com/user-attachments/assets/7dfff9e1-7580-4951-822b-58a547bdc110)
+
+### Finding `app()`
+This function tends to vary significantly across different devices, so the script rarely identifies the correct one. Fortunately, that's not the case for the app caller address.
+
+The caller is the address where the branch jump to `app()` is located. Since we know that, simply navigate to the address defined by `CONFIG_APP_CALLER` and examine the assembly view.
+
+You'll find a `blx` call. It will probably look something like `blx r3=>FUN_XXXXXXXX`. This the address you're looking for. In my case `CONFIG_APP_CALLER` will be `0x4801f2bc`.
+
+![22](https://github.com/user-attachments/assets/6e605561-9990-4893-b39b-66ad0c3e98ae)
+
+> [!TIP]
+> If you're still having trouble locating `app()`, another option is to search for the string `starting app %s\n` using the same string search feature we used earlier. Then, click on the function that references this string, that function should contain the `blx app()` call we mentioned before.
+
+### Finding `platform_init()` and its caller
+These are additional addresses that can sometimes be difficult to locate. The script usually finds the address itself, but not the caller.
+
+If that's the case, use the `Go To` feature to navigate to the `CONFIG_PLATFORM_INIT` address. In the assembly view, you should see one XREF, this will contain the address of the `platform_init()` caller. In my case, `CONFIG_PLATFORM_INIT_CALLER` would be `0x4801ba98`.
+
+![23](https://github.com/user-attachments/assets/df91145c-2e4a-4ba4-bb48-d7563a98bd11)
+
+If neither of the addresses was found, you'll need to locate `CONFIG_PLATFORM_INIT` first, and then find the caller using the method we just discussed. The easiest way to find `platform_init()` is by using the string search feature to look for `platform_init()\n`. Then, click on the reference, that will be the function you're looking for.
+
+![24](https://github.com/user-attachments/assets/50f10ef4-611c-4ebe-b68c-b31b39147c4f)
+
+### Verifying other functions
+> [!WARNING]
+> This step is **CRUCIAL**, as the script can sometimes produce false positives.
+
+For all function-related addresses, you need to double-check that they actually point to valid functions and not to random locations within the LK image. 
+
+The following list contains the values you should verify:
+- `CONFIG_APP_ADDRESS`
+- `CONFIG_FASTBOOT_CONTINUE_ADDRESS`
+- `CONFIG_FASTBOOT_FAIL_ADDRESS`
+- `CONFIG_FASTBOOT_INFO_ADDRESS`
+- `CONFIG_FASTBOOT_OKAY_ADDRESS`
+- `CONFIG_FASTBOOT_PUBLISH_ADDRESS`
+- `CONFIG_FASTBOOT_REGISTER_ADDRESS`
+- `CONFIG_MTK_DETECT_KEY_ADDRESS`
+- `CONFIG_PLATFORM_INIT_ADDRESS` 
+- `CONFIG_VIDEO_PRINTF_ADDRESS`
+
+Basically, for each address, you need to navigate to it and verify that it points to valid function. If it doesn’t, there’s no universal solution, you’ll need to manually compare it with Nokia’s LK.
+
+Use string references within the functions to guide you, and apply everything you've learned here to identify the correct values. You can also open a new issue, and I’ll be happy to help you :)
