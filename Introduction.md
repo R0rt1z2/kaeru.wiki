@@ -33,6 +33,6 @@ So while kaeru definitely targets more advanced users, I’d argue it’s still 
 > This isn’t a toy. Flash the wrong image, and you *will* brick your device. Recoveries aren't guaranteed. Be smart, make backups, and don’t say I didn’t warn you.
 
 ### Continue here
-The next page explains which devices are eligible for Kaeru and how to check their eligibility.
+The next page explains which devices are eligible for kaeru and how to check their eligibility.
 
 Continue: [Can I use kaeru on my device?](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru-on-my-device%3F)
