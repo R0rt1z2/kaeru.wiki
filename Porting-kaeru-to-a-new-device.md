@@ -158,6 +158,11 @@ Once the auto-analysis is complete, at the very top of the disassembly view, at 
 
 ![10](https://github.com/user-attachments/assets/cc62a6ec-020d-48c2-87ed-e4c5dd223921)
 
+A new window should appear, asking for the default settings. Set `Mutability` to `constant`, then click **Apply**, and finally **OK**.
+
+![11](https://github.com/user-attachments/assets/3da1fed7-b95b-4edf-b7cc-a1e00e5695ac)
+
+
 Then, go to the top menu bar, click on `Search`, and select the `For Strings...` option. A new window will appear.
 
 ![12](https://github.com/user-attachments/assets/6057999c-9253-442a-aa39-846028486701)
@@ -174,6 +179,7 @@ After clicking on the string, Ghidra will take you to its location. Once there, 
 ![15](https://github.com/user-attachments/assets/85b7d85d-4d69-4ec3-bcde-16381b23b70b)
 
 A new window (similar to one you've seen before) will appear. As before, click on `Mutability` and change it to `Constant`. Then click **Apply**, and finally, **OK**.
+
 ![16](https://github.com/user-attachments/assets/14c83ab2-6fc6-4e6b-8a00-2f16427ce394)
 
 Finally, on the top menu bar, click on `Edit`, then select `Tool Options`, and wait for the `Options` window to appear.
