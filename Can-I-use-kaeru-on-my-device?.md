@@ -68,3 +68,8 @@ PL delay for Long Press Reboot
 ```
 
 If this is the case for you, **you're out of luck and should stop reading here**. Restore your original LK image to recover your device's functionality.
+
+### Continue here
+The next page explains how to add support for a new device to kaeru.
+
+Continue: [Porting kaeru to a new device](https://github.com/R0rt1z2/kaeru-private/wiki/Porting-kaeru-to-a-new-device)
