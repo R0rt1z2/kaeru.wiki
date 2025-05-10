@@ -97,8 +97,52 @@ CONFIG_PLATFORM_INIT_CALLER="Not found, requires manual search"
 r0rt1z2@r0rt1z2 $
 ```
 
-If we tried to build it as-is now, we'd encounter the build system asking us for many values. This is because the script can't automatically detect all of them, so we'll need to load the LK image into Ghidra.
+If we tried to build it as-is now, we'd encounter the build system asking us for many values. This is because the script can't automatically detect all of them, so we'll need to load the LK image into Ghidra. As you can see, the output already gives us some hints about what we need to check.
 
+### Loading the image into Ghidra
+> [!NOTE]
+> Theoretically, you could use any decompiler you prefer, but I chose to use Ghidra because it's free, open source, and has a somewhat intuitive GUI.
 
+This step requires you to have Ghidra installed on your system. You also need to have the JDK installed; otherwise, Ghidra won't open.
 
+You can download Ghidra from the official NSA webpage: https://ghidra-sre.org/. You can also search online for instructions on how to install the JDK on your system, I won't be detailing that in this wiki.
 
+Once you've downloaded and install Ghidra, open it and, if you haven't already, create a new project. You can name it whatever you want, it doesn't really matter.
+
+Then, you're going to drag your LK image into the Active Project window so Ghidra includes it in the project. You can also press <kbd>i</kbd> and it'll prompt you to select the LK image rather than dragging it.
+
+A new window will appear. By default, Ghidra cannot automatically detect the language, so you'll need to click the three-dot button next to the `Language` field.
+
+![1](https://github.com/user-attachments/assets/86ad52d8-3012-4337-960a-77c6c5c7b4e9)
+
+Then, type `v7` in the filter field and wait for the list to refresh. You should see a bunch of options. Look for the one labeled `ARM v7 32 little default` (where `ARM` is the **processor**, `v7` is the **variant**, `32` is the **size**, `little` refers to **endianness**, and `default` is the **compiler**). Then, simply click **OK** to return to the previous window.
+
+![2](https://github.com/user-attachments/assets/bdf9d58a-58d9-461e-894e-55d6a1804e77)
+
+Once you're back in the main window, click the `Options...` button at the bottom. This will open a new window where you can define parameters for the image.
+
+![3](https://github.com/user-attachments/assets/38e88bb5-4f18-41ce-96f3-ced99b551f24)
+
+In this new window, you'll need to modify three settings. The first is the `Base Address`. Remember the output from the setup script? Set the `Base Address` to whatever your `CONFIG_BOOTLOADER_BASE` value was, in my case, `0x48000000`. Next, enter `0x200` in the `File Offset` field, and clear any value in the `Length` field (leave it empty). Then, click **OK** to return to the main window.
+
+![4](https://github.com/user-attachments/assets/b2fcb319-f1e6-4849-b291-366634e8cd6f)
+
+Once you're back in the main window, click the OK button to load the image into the Ghidra project.
+
+![5](https://github.com/user-attachments/assets/fc609ae5-c359-4aa7-9fa2-65e1df570a7f)
+
+A new window will appear, showing a summary of the import. Just click **OK** to dismiss the dialog.
+
+![6](https://github.com/user-attachments/assets/890f606f-c37a-476f-8681-22288fd6a035)
+
+At this point, you'll be back in the main Ghidra project window. Now, double-click the bootloader image you just loaded.
+
+![7](https://github.com/user-attachments/assets/78a2d3c7-18b1-4f38-8658-94c4869c16e6)
+
+A new dialog will appear, asking if you'd like to analyze the image now. Click **Yes**.
+
+![8](https://github.com/user-attachments/assets/483bf10c-182d-4cc9-b0f3-ac98fe5c7a7f)
+
+You’ll see a new window with Analysis Options. On this screen, make sure to disable the `Non-Returning Functions - Discovered` option and leave all other settings at their defaults. Then click **Apply**, and finally, **Analyze**.
+
+![9](https://github.com/user-attachments/assets/76f75224-6a4a-4366-9548-61ae6bf9c1c2)
