@@ -194,7 +194,7 @@ Once there, in the `Filter` section, type `unreachable` and click on the `Analys
 
 **Congratulations, you’ve successfully loaded your LK image into Ghidra!**
 
-### Finding bootmode
+### Finding the correct boot mode address
 This address will always be missing and needs to be adjusted manually. Thankfully, the script helps by telling us exactly where to look. In my case, it's `0x48021154`. We can quickly navigate there using the `Navigation` > `Go To` option.
 
 ![19](https://github.com/user-attachments/assets/26381d0a-09aa-4f38-a374-97bf3f91dcfb)
@@ -209,7 +209,7 @@ The first thing this function does is set the boot mode to `BOOTMODE_NORMAL` (0)
 
 ![21](https://github.com/user-attachments/assets/7dfff9e1-7580-4951-822b-58a547bdc110)
 
-### Finding `app()`
+### Finding `app()` and its caller
 This function tends to vary significantly across different devices, so the script rarely identifies the correct one. Fortunately, that's not the case for the app caller address.
 
 The caller is the address where the branch jump to `app()` is located. Since we know that, simply navigate to the address defined by `CONFIG_APP_CALLER` and examine the assembly view.
