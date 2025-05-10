@@ -104,7 +104,7 @@ This will generate a config file at `configs/ironman_defconfig` (with `ironman` 
 
 If we tried to build it as-is now, we'd encounter the build system asking us for many values. This is because the script can't automatically detect all of them, so we'll need to load the LK image into Ghidra. As you can see, the output already gives us some hints about what we need to check.
 
-#### Loading the image into Ghidra
+### Loading the image into Ghidra
 > [!NOTE]
 > Theoretically, you could use any decompiler you prefer, but I chose to use Ghidra because it's free, open source, and has a somewhat intuitive GUI.
 
