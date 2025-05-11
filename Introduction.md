@@ -2,7 +2,7 @@ Kaeru is a powerful tool that provides arbitrary code execution on MediaTek boot
 
 You can add your own fastboot commands, remap key combinations, remove those annoying bootloader warnings, and more. It's essentially a gateway into the earliest stages of your device's boot sequence.
 
-### Origin
+## Origin
 You might be wondering why this project is called **kaeru**. I'm a bit obsessed with frogs, they're my favorite animals. *Kaeru* means "frog" in Japanese, and I thought it was a fitting name for a project where you keep jumping between the bootloader and the payload, back and forth, like a frog in motion.
 
 The project began in 2023, inspired by [amonet](https://github.com/chaosmaster/amonet), a powerful two-stage exploit originally developed by [xyzz](https://github.com/xyzz) and [chaosmaster](https://github.com/chaosmaster) to unlock Amazon Fire tablets. 
@@ -13,7 +13,7 @@ My project, kaeru, specifically draws from the LK stage of amonet where unsigned
 
 After two years of development, kaeru was completely rewritten into its current form; cleaner, more generic, and capable of supporting a much wider range of devices.
 
-### Who is kaeru for?
+## Who is kaeru for?
 Kaeru isn’t exactly your average plug-and-play utility, it’s meant for people who enjoy getting their hands dirty. If you’re a firmware developer, a reverse engineer poking at the MediaTek boot chain, or just an enthusiast who loves pushing hardware past its limits, you’ll probably feel right at home.
 
 This project assumes you’ve already dipped your toes into the low-level stuff. At the very least, you should have some idea of:
@@ -30,7 +30,7 @@ So while kaeru definitely targets more advanced users, I’d argue it’s still 
 > [!WARNING]
 > This isn’t a toy. Flash the wrong image, and you *will* brick your device. Recoveries aren't guaranteed. Be smart, make backups, and don’t say I didn’t warn you.
 
-### Continue here
+## Continue here
 The next page explains which devices are eligible for kaeru and how to check their eligibility.
 
 **Continue:** [**Can I use kaeru on my device?**](https://github.com/R0rt1z2/kaeru-private/wiki/Can-I-use-kaeru-on-my-device%3F)
