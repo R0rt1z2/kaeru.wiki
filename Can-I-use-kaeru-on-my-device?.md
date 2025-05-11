@@ -1,7 +1,7 @@
 ## Can I use kaeru on my device?
 This section of the wiki explains how to determine whether your device is eligible to run kaeru.
 
-### Background
+## Background
 > [!NOTE]
 > **DO NOT** skip this section. This is **IMPORTANT INFORMATION** and not reading it could potentially lead to **UNEXPECTED BRICKS**!
 
@@ -23,7 +23,7 @@ These security policies are usually determined by the ODM (Original Design Manuf
 
 _(these numbers were added by me and are not directly associated with the policies, **they're just for reference while reading this wiki**.)_
 
-### Verifying if I can use kaeru
+## Verifying if I can use kaeru
 As you might have guessed already, the easiest way to check which security policy your device has (and thus know whether you should proceed) is to make a small edit to your stock LK image to invalidate its signature and then flash it back to the device. On most devices, LK can be flashed using mtkclient.
 
 To make it easy to confirm whether the device is actually booting the modified bootloader, you should change something that gets printed to the screen, such as the generic `=> FASTBOOT mode...` message. As explained in my post, I typically modify it to `=> SLOWBOOT mode...` (pun intended). After flashing it, I boot directly into fastboot mode and check the screen.
@@ -69,7 +69,7 @@ PL delay for Long Press Reboot
 
 If this is the case for you, **you're out of luck and should stop reading here**. Restore your original LK image to recover your device's functionality.
 
-### Continue here
+## Continue here
 The next page explains how to add support for a new device to kaeru.
 
 **Continue:** [**Porting kaeru to a new device**](https://github.com/R0rt1z2/kaeru-private/wiki/Porting-kaeru-to-a-new-device)
