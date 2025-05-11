@@ -1,4 +1,3 @@
-## Can I use kaeru on my device?
 This section of the wiki explains how to determine whether your device is eligible to run kaeru.
 
 ## Background
