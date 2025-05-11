@@ -1,5 +1,3 @@
-# Introduction
-
 Kaeru is a powerful tool that provides arbitrary code execution on MediaTek bootloaders. This utility gives you full control over the LK (Little Kernel) bootloader on ARMv7 devices, enabling significant customization of the boot process.
 
 You can add your own fastboot commands, remap key combinations, remove those annoying bootloader warnings, and more. It's essentially a gateway into the earliest stages of your device's boot sequence.
