@@ -1,4 +1,3 @@
-## Porting kaeru to a new device
 This section of the wiki covers the process of adding support for a new device to kaeru. It also explains how to set up the necessary requirements and assumes that you have already verified your eligibility to load unsigned bootloaders.
 
 ### Setting up a development environment
