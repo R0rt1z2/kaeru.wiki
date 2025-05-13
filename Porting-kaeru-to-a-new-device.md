@@ -270,3 +270,8 @@ r0rt1z2@r0rt1z2 $
 ```
 
 ![kaeru](https://github.com/user-attachments/assets/9dce0a2c-f35d-483d-92c4-57540241aeed)
+
+## Continue here
+The next page explains how to customize board-specific files and showcases most of kaeru's APIs.
+
+**Continue:** [**Customization and kaeru APIs**](https://github.com/R0rt1z2/kaeru-private/wiki/Customization-and-kaeru-APIs)
