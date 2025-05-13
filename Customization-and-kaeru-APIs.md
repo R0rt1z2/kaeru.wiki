@@ -90,17 +90,9 @@ void cmd_custom(const char *arg, void *data, unsigned size) {
     fastboot_okay("");
 }
 
-void board_init(void) {
+void board_late_init(void) {
     // Register command with security check disabled
     fastboot_register("oem custom", cmd_custom, 0);
-}
-```
-
-Implementation details:
-```c
-// fastboot.c shows direct calls to original LK functions
-void fastboot_info(const char *reason) {
-    ((void (*)(const char *))(CONFIG_FASTBOOT_INFO_ADDRESS | 1))(reason);
 }
 ```
 
@@ -134,47 +126,39 @@ const char* bootmode2str(bootmode_t mode);
 void show_bootmode(bootmode_t mode);
 ```
 
-Implementation details:
-```c
-// bootmode.c shows direct memory access
-bootmode_t get_bootmode(void) {
-    return READL(CONFIG_BOOTMODE_ADDRESS);
-}
+### Debug API
+With kaeru, you can debug your own code in several ways. It includes a debug library with multiple functions that will likely help you troubleshoot your board files or custom additions.
 
-void set_bootmode(bootmode_t mode) {
-    WRITEL(CONFIG_BOOTMODE_ADDRESS, mode);
+The first and most common debugging method is UART. This involves soldering wires to the phone's motherboard at the TX and RX pins, which is typically not ideal, as it also requires a USB-to-TTL adapter. Nevertheless, if you have access to UART, you can simply use the built-in `printf` function, and the output will appear in the serial console whenever the code is executed:
+```c
+void board_late_init(void) {
+    printf("This will get printed to the UART console!\n");
 }
 ```
-### Debug API
-Kaeru provides two main ways to debug your code:
 
-1. **Serial Console Output (`printf`)**:
-   - Always outputs to UART serial console
-   - If `CONFIG_LK_LOG_STORE` is defined and enabled, it also writes to `expdb`
-   - Useful when you have UART access to the device
-   
-   ```c
-   // If LK_LOG_STORE is enabled, this appears in both UART and expdb
-   printf("Debug message: value = %d\n", some_value);
-   ```
+> [!NOTE] 
+> If your stock LK supports it (see `CONFIG_LK_LOG_STORE`), this will also write output to the `expdb` partition, which stores boot logs on non-legacy MediaTek devices. So even if you don’t have UART access, **`printf` might still be useful**.
 
-2. **Screen Output (`video_printf`)**:
-   - Displays text directly on the device screen
-   - Useful when UART is not available
-   - Requires `CONFIG_VIDEO_PRINTF_ADDRESS` to be defined
-   
-   ```c
-   // This text appears on the device screen
-   video_printf("Current boot mode: %s\n", bootmode2str(get_bootmode()));
-   ```
+If none of the above methods work for you, your last option, though not ideal, is to print messages directly to the screen using `video_printf`. It works similarly to the standard `printf` function, with the main difference being that it outputs to the display instead:
+```c
+void board_late_init(void) {
+    video_printf("This will get printed to the screen!\n");
+}
+```
+> [!WARNING] 
+> Try not to overuse this function for heavy logging, as it can quickly fill the video buffer and potentially cause screen corruption or crashes.
 
-3. **Hexdump Support**:
-   ```c
-   // Dump memory to UART
-   uart_hexdump(buffer, sizeof(buffer));
-   
-   // Dump memory to screen
-   video_hexdump(buffer, sizeof(buffer));
-   ```
+In addition to standard printing functions, kaeru also provides hexdump utilities for easily dumping memory. The output is similar to running `hexdump -C file.bin`, showing both the ASCII representation and hexadecimal values in a readable format.
+
+The following example dumps the first `0x200` bytes of LK and prints the output to both the UART console and the screen:
+```c
+void board_late_init(void) {
+    // Cast CONFIG_BOOTLOADER_BASE to (void *) because the hexdump functions
+    // expect a generic pointer type. This makes it clear that we're passing
+    // a raw memory address rather than a typed object.
+    video_hexdump((void *)CONFIG_BOOTLOADER_BASE, 0x200);
+    uart_hexdump((void *)CONFIG_BOOTLOADER_BASE, 0x200);
+}
+```
 
 
