@@ -66,65 +66,6 @@ The library contains core functionality used throughout kaeru:
 
 Kaeru provides several APIs for customizing device behavior.
 
-### Fastboot API
-
-```c
-// Register a custom fastboot command
-// security_enabled: 0 = no security check, 1 = requires unlocked bootloader
-void fastboot_register(const char *prefix, void (*handle)(const char *arg, void *data, unsigned sz),
-                       unsigned char security_enabled);
-
-// Send responses
-void fastboot_okay(const char *reason);
-void fastboot_fail(const char *reason);
-void fastboot_info(const char *reason);
-
-// Publish a fastboot variable
-void fastboot_publish(const char *name, const char *value);
-```
-
-Example usage in a board file:
-```c
-void cmd_custom(const char *arg, void *data, unsigned size) {
-    fastboot_info("Processing custom command...");
-    fastboot_okay("");
-}
-
-void board_late_init(void) {
-    // Register command with security check disabled
-    fastboot_register("oem custom", cmd_custom, 0);
-}
-```
-
-### Boot mode API
-
-```c
-// Boot mode enumeration
-typedef enum {
-    BOOTMODE_NORMAL = 0,
-    BOOTMODE_META = 1,
-    BOOTMODE_RECOVERY = 2,
-    BOOTMODE_FACTORY = 4,
-    BOOTMODE_ADVMETA = 5,
-    BOOTMODE_ATEFACT = 6,
-    BOOTMODE_ALARM = 7,
-    BOOTMODE_POWEROFF_CHARGING = 9,
-    BOOTMODE_FASTBOOT = 99,
-    BOOTMODE_ERECOVERY = 101
-} bootmode_t;
-
-// Get current boot mode
-bootmode_t get_bootmode(void);
-
-// Set boot mode
-void set_bootmode(bootmode_t mode);
-
-// Convert boot mode to string
-const char* bootmode2str(bootmode_t mode);
-
-// Display boot mode on screen
-void show_bootmode(bootmode_t mode);
-```
 
 ### Debug API
 With kaeru, you can debug your own code in several ways. It includes a debug library with multiple functions that will likely help you troubleshoot your board files or custom additions.
@@ -160,5 +101,57 @@ void board_late_init(void) {
     uart_hexdump((void *)CONFIG_BOOTLOADER_BASE, 0x200);
 }
 ```
+
+### Fastboot API
+One of the most interesting things you can do with this payload is implement your own fastboot commands. Due to the nature of the prebuilt `fastboot` binaries, you'll most likely need to prefix these commands with `oem`; otherwise, they won't be executable unless you build a custom client or use the raw fastboot protocol.
+
+The function used to register these commands takes three parameters: the command prefix, a pointer to the function that handles the command, and a flag indicating whether the command can be used with a locked bootloader. **In this case, we always want the last parameter to be set to 1:**
+
+```c
+void cmd_custom(const char *arg, void *data, unsigned size) {
+    fastboot_info("Processing custom command...");
+    fastboot_okay("");
+}
+
+void board_late_init(void) {
+    // Register command with security check disabled
+    fastboot_register("oem custom", cmd_custom, 1);
+}
+```
+
+### Boot mode API
+Another thing you can take control of is the boot mode. MediaTek uses a specific enumeration to define the current boot mode, and kaeru includes this enumeration so you can easily reference all available modes:
+```c
+typedef enum {
+    BOOTMODE_NORMAL = 0,
+    BOOTMODE_META = 1,
+    BOOTMODE_RECOVERY = 2,
+    BOOTMODE_FACTORY = 4,
+    BOOTMODE_ADVMETA = 5,
+    BOOTMODE_ATEFACT = 6,
+    BOOTMODE_ALARM = 7,
+    BOOTMODE_POWEROFF_CHARGING = 9,
+    BOOTMODE_FASTBOOT = 99,
+    BOOTMODE_ERECOVERY = 101
+} bootmode_t;
+```
+
+> [!WARNING]
+> Some OEMs, such as Huawei, implement additional custom boot modes. For example, Huawei's eRecovery boot mode is included as a reference (`101`).
+
+The boot mode is stored as a global variable in LK's memory at `CONFIG_BOOTMODE_ADDRESS`. For convenience, kaeru provides getter and setter functions to access and modify this variable:
+```c
+void board_late_init(void) {
+    // Get the current boot mode from memory and show it
+    bootmode_t mode = get_bootmode();
+    show_bootmode(mode);
+
+    // Set boot mode to recovery
+    set_bootmode(BOOTMODE_RECOVERY);
+    video_printf("Boot mode set to: %s\n", bootmode2str(BOOTMODE_RECOVERY));
+}
+```
+> [!NOTE]
+> If you prefer, you can always manage the boot mode using the low-level `WRITE32` and `READ32` macros (after all, that’s what the getter and setter functions use internally).
 
 
