@@ -17,6 +17,9 @@ This wiki explains how to use [kaeru](https://github.com/R0rt1z2/kaeru), covers 
    - [Finding `app()` and its caller](https://github.com/R0rt1z2/kaeru-private/wiki/Porting-kaeru-to-a-new-device#finding-app-and-its-caller)
    - [Finding `platform_init()` and its caller](https://github.com/R0rt1z2/kaeru-private/wiki/Porting-kaeru-to-a-new-device#finding-platform_init-and-its-caller)
    - [Verifying other functions](https://github.com/R0rt1z2/kaeru-private/wiki/Porting-kaeru-to-a-new-device#verifying-other-functions)
+4. [Customization and kaeru APIs?](https://github.com/R0rt1z2/kaeru-private/wiki/Customization-and-kaeru-APIs)
+   - [Project structure](https://github.com/R0rt1z2/kaeru-private/wiki/Customization-and-kaeru-APIs#project-structure)
+   - [Available APIs](https://github.com/R0rt1z2/kaeru-private/wiki/Customization-and-kaeru-APIs#project-structure)
 
 ## Start here
 The next page introduces the project and provides a brief overview of its history.
