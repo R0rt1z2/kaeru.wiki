@@ -193,7 +193,10 @@ Once there, in the `Filter` section, type `unreachable` and click on the `Analys
 
 **Congratulations, you’ve successfully loaded your LK image into Ghidra!**
 
-### Finding the correct boot mode address
+### Finding missing addresses
+Now that you have the LK image loaded into Ghidra, you can start searching for the missing addresses. The script will provide you with some hints, but it won't be able to find all of them automatically.
+
+#### Finding the correct boot mode address
 This address will always be missing and needs to be adjusted manually. Thankfully, the script helps by telling us exactly where to look. In my case, it's `0x48021154`. We can quickly navigate there using the `Navigation` > `Go To` option.
 
 ![19](https://github.com/user-attachments/assets/26381d0a-09aa-4f38-a374-97bf3f91dcfb)
@@ -208,7 +211,7 @@ The first thing this function does is set the boot mode to `BOOTMODE_NORMAL` (0)
 
 ![21](https://github.com/user-attachments/assets/7dfff9e1-7580-4951-822b-58a547bdc110)
 
-### Finding `app()` and its caller
+#### Finding `app()` and its caller
 This function tends to vary significantly across different devices, so the script rarely identifies the correct one. Fortunately, that's not the case for the app caller address.
 
 The caller is the address where the branch jump to `app()` is located. Since we know that, simply navigate to the address defined by `CONFIG_APP_CALLER` and examine the assembly view.
@@ -220,7 +223,7 @@ You'll find a `blx` call. It will probably look something like `blx r3=>FUN_XXXX
 > [!TIP]
 > If you're still having trouble locating `app()`, another option is to search for the string `starting app %s\n` using the same string search feature we used earlier. Then, click on the function that references this string, that function should contain the `blx app()` call we mentioned before.
 
-### Finding `platform_init()` and its caller
+#### Finding `platform_init()` and its caller
 These are additional addresses that can sometimes be difficult to locate. The script usually finds the address itself, but not the caller.
 
 If that's the case, use the `Go To` feature to navigate to the `CONFIG_PLATFORM_INIT` address. In the assembly view, you should see one XREF, this will contain the address of the `platform_init()` caller. In my case, `CONFIG_PLATFORM_INIT_CALLER` would be `0x4801ba98`.
@@ -231,7 +234,7 @@ If neither of the addresses was found, you'll need to locate `CONFIG_PLATFORM_IN
 
 ![24](https://github.com/user-attachments/assets/50f10ef4-611c-4ebe-b68c-b31b39147c4f)
 
-### Verifying other functions
+#### Verifying other functions
 > [!WARNING]
 > This step is **CRUCIAL**, as the script can sometimes produce false positives.
 
