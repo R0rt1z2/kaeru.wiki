@@ -277,4 +277,4 @@ r0rt1z2@r0rt1z2 $
 ## Continue here
 The next page explains how to customize board-specific files and showcases most of kaeru's APIs.
 
-**Continue:** [**Customization and kaeru APIs**](https://github.com/R0rt1z2/kaeru-private/wiki/Customization-and-kaeru-APIs)
+**Continue:** [**Customization and kaeru APIs**](https://github.com/R0rt1z2/kaeru/wiki/Customization-and-kaeru-APIs)
