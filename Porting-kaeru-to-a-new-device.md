@@ -6,6 +6,19 @@ Kaeru uses a build system similar to the Linux kernel one. To build kaeru, you'l
 > [!WARNING]
 > To build kaeru, you must use a Linux-based system. If you're using Windows, consider installing Ubuntu or Debian on WSL2.
 
+### Docker (Recommended)
+> [!NOTE]
+If you use this method, make sure that all the necessary files (such as the lk) are located in the kaeru directory.
+
+You can use a Docker container to install all the dependencies in an isolated environment. This approach eliminates issues with environment setup and ensures stable operation on any system.
+
+1. Install [Docker](https://docs.docker.com/get-started/get-docker/) in any convenient way
+2. Run the docker container
+
+   ```bash
+   ./docker_run.sh
+   ```
+
 ### Debian / Ubuntu
 ```bash
 sudo apt-get update
