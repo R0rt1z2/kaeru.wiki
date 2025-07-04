@@ -23,7 +23,7 @@ This project assumes you’ve already dipped your toes into the low-level stuff.
 
 If you know what a function prologue looks like in disassembly, how to follow a ROP chain, or what happens when the bootloader stack goes out of bounds, you’re good to go.
 
-That said, I also tried to make kaeru as educational as possible. The payload is modular, the code is well-documented (I swear I tried), and the entire thing is hackable by design. You don’t need to reverse-engineer the whole thing just to add a fastboot command or patch a boot check.
+That said, I also tried to make kaeru as educational as possible. The payload is modular, the code is well-documented (I swear I tried), and the entire thing is hackable by design.
 
 So while kaeru definitely targets more advanced users, I’d argue it’s still for *everyone*, as long as you’re curious and willing to learn. The included tools make porting to new devices much easier than you’d expect, and with just some basic C knowledge and Ghidra-fu, you can get pretty far.
 
