@@ -13,23 +13,6 @@ My project, kaeru, specifically draws from the LK stage of amonet where unsigned
 
 After two years of development, kaeru was completely rewritten into its current form; cleaner, more generic, and capable of supporting a much wider range of devices.
 
-## Who is kaeru for?
-Kaeru isn’t exactly your average plug-and-play utility, it’s meant for people who enjoy getting their hands dirty. If you’re a firmware developer, a reverse engineer poking at the MediaTek boot chain, or just an enthusiast who loves pushing hardware past its limits, you’ll probably feel right at home.
-
-This project assumes you’ve already dipped your toes into the low-level stuff. At the very least, you should have some idea of:
-* **ARM internals**, especially ARMv7
-* How bootloaders work (particularly **LK**, aka Little Kernel)
-* Tools like **Ghidra**, `arm-none-eabi-gcc`, and hex editors
-
-If you know what a function prologue looks like in disassembly, how to follow a ROP chain, or what happens when the bootloader stack goes out of bounds, you’re good to go.
-
-That said, I also tried to make kaeru as educational as possible. The payload is modular, the code is well-documented (I swear I tried), and the entire thing is hackable by design.
-
-So while kaeru definitely targets more advanced users, I’d argue it’s still for *everyone*, as long as you’re curious and willing to learn. The included tools make porting to new devices much easier than you’d expect, and with just some basic C knowledge and Ghidra-fu, you can get pretty far.
-
-> [!WARNING]
-> This isn’t a toy. Flash the wrong image, and you *will* brick your device. Recoveries aren't guaranteed. Be smart, make backups, and don’t say I didn’t warn you.
-
 ## Continue here
 The next page explains which devices are eligible for kaeru and how to check their eligibility.
 
