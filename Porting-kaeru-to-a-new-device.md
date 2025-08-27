@@ -229,7 +229,7 @@ This function tends to vary significantly across different devices, so the scrip
 
 The caller is the address where the branch jump to `app()` is located. Since we know that, simply navigate to the address defined by `CONFIG_APP_CALLER` and examine the assembly view.
 
-You'll find a `blx` call. It will probably look something like `blx r3=>FUN_XXXXXXXX`. This the address you're looking for. In my case `CONFIG_APP_CALLER` will be `0x4801f2bc`.
+You'll find a `blx` call. It will probably look something like `blx r3=>FUN_XXXXXXXX`. This the address you're looking for. In my case `CONFIG_APP_CALLER` will be `0x4801c9cc`, while `CONFIG_APP_ADDRESS` will be `0x4801f2bc`.
 
 ![22](https://github.com/user-attachments/assets/6e605561-9990-4893-b39b-66ad0c3e98ae)
 
