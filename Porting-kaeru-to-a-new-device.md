@@ -28,7 +28,7 @@ sudo apt-get install gcc-arm-linux-gnueabihf python3 python3-pip git make
 ### Arch Linux
 ```bash
 sudo pacman -Syu python git make # Usually not required.
-yay -S arm-linux-gnueabihf-gcc-stage1 arm-linux-gnueabihf-gcc-stage2 arm-linux-gnueabihf-glibc arm-linux-gnueabihf-gcc 
+yay -S arm-linux-gnueabihf-gcc-stage1 arm-linux-gnueabihf-glibc-headers
 ```
 
 Once you've installed the necessary requirements, simply clone the repository to any location you prefer:
