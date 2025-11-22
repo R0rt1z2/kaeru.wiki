@@ -31,6 +31,13 @@ sudo pacman -Syu python git make # Usually not required.
 yay -S arm-linux-gnueabihf-gcc-stage1 arm-linux-gnueabihf-glibc-headers
 ```
 
+### NixOS / Nix
+```bash
+# Make sure you have flakes enabled in nix.conf or configuration.nix
+# This command must be run in kaeru directory, where the flake.nix lives
+nix develop
+```
+
 Once you've installed the necessary requirements, simply clone the repository to any location you prefer:
 ```bash
 git clone https://github.com/R0rt1z2/kaeru.git kaeru && cd kaeru
